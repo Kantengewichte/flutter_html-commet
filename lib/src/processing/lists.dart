@@ -39,8 +39,13 @@ class ListProcessing {
     // Add the counters to ol and ul types.
     if (tree.name == 'ol' || tree.name == 'ul') {
       tree.style.counterReset ??= {};
+
       if (!tree.style.counterReset!.containsKey('list-item')) {
-        tree.style.counterReset!['list-item'] = 0;
+        final start = tree.name == 'ol'
+            ? int.tryParse(tree.attributes['start'] ?? '') ?? 1
+            : 1;
+
+        tree.style.counterReset!['list-item'] = start - 1;
       }
     }
 
